@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G.H. Pasindu Teshan — Computer Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --ink-soft: #4a4a4a;
+    --ink-muted: #8a8a8a;
+    --paper: #f9f7f4;
+    --paper-warm: #f2efe9;
+    --rule: #e2ddd6;
+    --accent: #1a4a8a;
+    --accent-light: #e8eef8;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(249,247,244,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 8rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-label {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--ink-soft);
+    max-width: 560px; line-height: 1.8;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    font-family: var(--sans); font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: #0f3366; }
+  .btn-outline {
+    background: transparent; color: var(--accent);
+    border: 1.5px solid var(--accent);
+  }
+  .btn-outline:hover { background: var(--accent-light); }
+
+  .hero-meta {
+    margin-top: 5rem; padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+  }
+  .hero-meta-item { }
+  .hero-meta-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 0.25rem; }
+  .hero-meta-value { font-size: 0.95rem; font-weight: 400; color: var(--ink); }
+
+  /* SECTION HEADERS */
+  .section-header { margin-bottom: 3.5rem; }
+  .section-num {
+    font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--accent);
+    font-weight: 500; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: var(--ink); line-height: 1.1;
+  }
+
+  /* ABOUT */
+  #about { border-top: 1px solid var(--rule); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--ink-soft); margin-bottom: 1rem; font-size: 0.97rem; }
+  .about-facts { display: flex; flex-direction: column; gap: 1.25rem; }
+  .about-fact {
+    padding: 1.25rem 1.5rem;
+    background: var(--paper-warm);
+    border-left: 3px solid var(--accent);
+  }
+  .about-fact-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 0.3rem; }
+  .about-fact-value { font-size: 0.95rem; color: var(--ink); font-weight: 400; }
+
+  /* SKILLS */
+  #skills { border-top: 1px solid var(--rule); background: var(--paper-warm); max-width: 100%; padding: 6rem 0; }
+  #skills .inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 1.5rem;
+  }
+  .skill-card-title {
+    font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--accent);
+    font-weight: 500; margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    font-size: 0.78rem; padding: 0.25rem 0.65rem;
+    background: var(--paper-warm); color: var(--ink-soft);
+    border: 1px solid var(--rule);
+    border-radius: 1px;
+    font-weight: 400;
+  }
+
+  /* PROJECTS */
+  #projects { border-top: 1px solid var(--rule); }
+  .projects-grid { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--rule); }
+  .project-card {
+    background: var(--paper);
+    padding: 2rem 2.5rem;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 1.5rem; align-items: start;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .project-card:last-child { border-bottom: none; }
+  .project-card:hover { background: var(--paper-warm); }
+  .project-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+  .project-title { font-family: var(--serif); font-size: 1.25rem; color: var(--ink); }
+  .project-badge {
+    font-size: 0.68rem; text-transform: uppercase;
+    letter-spacing: 0.1em; padding: 0.2rem 0.6rem;
+    font-weight: 500; border-radius: 1px;
+  }
+  .badge-ml { background: var(--accent-light); color: var(--accent); }
+  .badge-se { background: #e8f5e9; color: #2e7d32; }
+  .badge-devops { background: #fff3e0; color: #e65100; }
+  .badge-iot { background: #fce4ec; color: #c62828; }
+  .project-desc { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; margin-bottom: 1rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tech-tag {
+    font-size: 0.72rem; padding: 0.2rem 0.55rem;
+    color: var(--ink-muted); border: 1px solid var(--rule);
+    border-radius: 1px;
+  }
+  .project-date { font-size: 0.78rem; color: var(--ink-muted); white-space: nowrap; margin-top: 0.25rem; text-align: right; }
+  .project-highlight {
+    font-size: 0.8rem; color: var(--accent);
+    font-weight: 500; margin-top: 0.75rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .project-highlight::before { content: '★'; font-size: 0.7rem; }
+
+  /* CERTIFICATIONS */
+  #certifications { border-top: 1px solid var(--rule); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .cert-card {
+    padding: 1.75rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .cert-issuer { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 500; }
+  .cert-name { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
+  .cert-detail { font-size: 0.82rem; color: var(--ink-muted); }
+
+  /* CONTACT */
+  #contact { border-top: 1px solid var(--rule); background: var(--ink); max-width: 100%; padding: 6rem 0; }
+  #contact .inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+  #contact .section-num { color: #6a9fd8; }
+  #contact .section-title { color: #f9f7f4; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+  .contact-intro { font-size: 1rem; color: #a0a0a0; line-height: 1.8; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #2a2a2a;
+    color: #d0d0d0; text-decoration: none;
+    font-size: 0.88rem; font-weight: 400;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: #6a9fd8; color: #fff; background: #1a1a1a; }
+  .contact-link-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: #666; margin-bottom: 0.1rem; }
+  .contact-link-val { font-size: 0.9rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: #444; text-align: center;
+    padding: 1.5rem; font-size: 0.78rem;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #skills .inner, #contact .inner { padding: 0 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-date { text-align: left; }
+    .hero-meta { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Pasindu Teshan</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding-left:3rem;padding-right:3rem;">
+  <p class="hero-label">Computer Engineering Undergraduate · University of Ruhuna</p>
+  <h1 class="hero-name">G.H. Pasindu<br><em>Teshan</em></h1>
+  <p class="hero-desc">
+    Building intelligent systems at the intersection of Machine Learning, Full-Stack Development, and DevOps. 
+    Passionate about turning data into decisions and code into products.
+  </p>
+  <div class="hero-actions">
+    <a href="mailto:pasinduteshan007@gmail.com" class="btn btn-primary">Get in Touch</a>
+    <a href="https://github.com/Pasinduteshan7" target="_blank" class="btn btn-outline">GitHub Profile</a>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Degree</div>
+      <div class="hero-meta-value">B.Sc. Engineering (Hons)</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Specialisation</div>
+      <div class="hero-meta-value">Computer Engineering</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Focus Areas</div>
+      <div class="hero-meta-value">ML · DevOps · Full-Stack</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">Status</div>
+      <div class="hero-meta-value">Open to Internships</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <p class="section-num">01 — About</p>
+    <h2 class="section-title">Who I am</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a Computer Engineering undergraduate at the University of Ruhuna, passionate about building systems that solve real problems — from ML models that predict disease risk to IoT ecosystems that track biometrics in real time.</p>
+      <p>My work spans machine learning, full-stack web development, and DevOps infrastructure. I enjoy the full lifecycle: experimenting with models, shipping APIs, containerising services, and deploying to the cloud.</p>
+      <p>Outside of code, I volunteer through Mehewara — conducting educational seminars for school students — and explore the outdoors with the Gaveshakayo Hiking Club, where I've learned that good teamwork and planning matter just as much on a trail as in a codebase.</p>
+    </div>
+    <div class="about-facts reveal">
+      <div class="about-fact">
+        <div class="about-fact-label">University</div>
+        <div class="about-fact-value">University of Ruhuna, Wakwella, Galle</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-label">Degree</div>
+        <div class="about-fact-value">B.Sc. Engineering (Hons) in Computer Engineering · 2023–Present</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-label">A/L Background</div>
+        <div class="about-fact-value">Physical Science Stream · Z-score 1.7779</div>
+      </div>
+      <div class="about-fact">
+        <div class="about-fact-label">Competition</div>
+        <div class="about-fact-value">FINNC25 Finalist · IEEE Student Branch, University of Moratuwa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="inner">
+    <div class="section-header reveal">
+      <p class="section-num">02 — Skills</p>
+      <h2 class="section-title">Technical toolkit</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">ML / Deep Learning</div>
+        <div class="skill-tags">
+          <span class="skill-tag">scikit-learn</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">Keras</span>
+          <span class="skill-tag">OpenCV</span>
+          <span class="skill-tag">Hugging Face</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">MLOps</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MLflow</span>
+          <span class="skill-tag">DVC</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Data Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">Matplotlib</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Web Technologies</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Firebase</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">DevOps & Cloud</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Terraform</span>
+          <span class="skill-tag">AWS EC2</span>
+          <span class="skill-tag">AWS S3</span>
+          <span class="skill-tag">Jenkins</span>
+          <span class="skill-tag">GitHub Actions</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Ollama LLM</span>
+          <span class="skill-tag">Pinecone</span>
+          <span class="skill-tag">RAG</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <p class="section-num">03 — Projects</p>
+    <h2 class="section-title">Things I've built</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <h3 class="project-title">YouTube Comment Sentiment Analyzer</h3>
+          <span class="project-badge badge-ml">ML / NLP</span>
+        </div>
+        <p class="project-desc">End-to-end NLP pipeline to classify sentiment from YouTube comments. Includes a Flask REST API consumed by a custom Chrome extension for in-browser analysis, with MLflow and DVC for experiment tracking and model versioning.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Hugging Face</span>
+          <span class="tech-tag">scikit-learn</span>
+          <span class="tech-tag">Flask</span>
+          <span class="tech-tag">MLflow</span>
+          <span class="tech-tag">DVC</span>
+          <span class="tech-tag">Chrome Extension</span>
+        </div>
+      </div>
+      <div class="project-date">03/2026</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <h3 class="project-title">Heart Disease Risk Prediction</h3>
+          <span class="project-badge badge-ml">ML</span>
+        </div>
+        <p class="project-desc">Trained scikit-learn classification model on clinical patient data to predict cardiovascular disease risk. Deployed as a Flask web app accepting basic clinical inputs with real-time risk estimates.</p>
+        <div class="project-tech">
+          <span class="tech-tag">scikit-learn</span>
+          <span class="tech-tag">Flask</span>
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Pandas</span>
+        </div>
+      </div>
+      <div class="project-date">08/2025</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <h3 class="project-title">ANN Mobile Price Prediction</h3>
+          <span class="project-badge badge-ml">ML</span>
+        </div>
+        <p class="project-desc">Artificial Neural Network built with Keras and TensorFlow to classify mobile phones into price categories for a startup. Preprocessed 2,000+ device records and performed hyperparameter tuning to optimize accuracy.</p>
+        <div class="project-tech">
+          <span class="tech-tag">TensorFlow</span>
+          <span class="tech-tag">Keras</span>
+          <span class="tech-tag">NumPy</span>
+          <span class="tech-tag">Pandas</span>
+        </div>
+      </div>
+      <div class="project-date">10/2025</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <h3 class="project-title">Real-Time Employability Readiness Tracker</h3>
+          <span class="project-badge badge-se">Full-Stack</span>
+        </div>
+        <p class="project-desc">Role-based web platform for students, faculty, and advisors integrated into the IS Department's official website. Features an AI-powered readiness scoring engine with GitHub repository analyzer, automated industry monitoring, and profiling dashboards.</p>
+        <div class="project-tech">
+          <span class="tech-tag">React.js</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">AI Scoring</span>
+          <span class="tech-tag">GitHub API</span>
+        </div>
+      </div>
+      <div class="project-date">08/2025 – Present</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <h3 class="project-title">CourseWay – Course Management Platform</h3>
+          <span class="project-badge badge-devops">DevOps</span>
+        </div>
+        <p class="project-desc">Full-stack app demonstrating end-to-end DevOps: automated CI/CD via Jenkins, Docker containerisation, AWS EC2 provisioning with Terraform, and a fully automated build → test → deploy pipeline.</p>
+        <div class="project-tech">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">Jenkins</span>
+          <span class="tech-tag">Docker</span>
+          <span class="tech-tag">Terraform</span>
+          <span class="tech-tag">AWS EC2</span>
+        </div>
+      </div>
+      <div class="project-date">10/2025 – 02/2026</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <h3 class="project-title">Lustra – IoT Wearable Ecosystem</h3>
+          <span class="project-badge badge-iot">IoT / AI</span>
+        </div>
+        <p class="project-desc">ESP32-S3 smartwatch with LVGL UI paired with a Dart mobile app for real-time BLE synchronisation, biometric tracking, and push notifications. Integrated a RAG-based AI beauty chatbot using Ollama LLM and Pinecone vector database with SerpAPI product intelligence.</p>
+        <div class="project-tech">
+          <span class="tech-tag">ESP32-S3</span>
+          <span class="tech-tag">LVGL</span>
+          <span class="tech-tag">Dart</span>
+          <span class="tech-tag">Ollama LLM</span>
+          <span class="tech-tag">Pinecone</span>
+          <span class="tech-tag">RAG</span>
+          <span class="tech-tag">SerpAPI</span>
+        </div>
+      </div>
+      <div class="project-date">09/2025 – Present</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <h3 class="project-title">Sentry – IoT Smart Energy Management</h3>
+          <span class="project-badge badge-iot">IoT</span>
+        </div>
+        <p class="project-desc">IoT-based smart system for electrical energy monitoring and household safety in Sri Lanka. Built for the FINNC25 national competition — selected as one of 8 finalist teams from all national submissions.</p>
+        <div class="project-tech">
+          <span class="tech-tag">IoT</span>
+          <span class="tech-tag">Embedded Systems</span>
+          <span class="tech-tag">Energy Monitoring</span>
+        </div>
+        <div class="project-highlight">FINNC25 Finalist · IEEE Student Branch, University of Moratuwa</div>
+      </div>
+      <div class="project-date">2025 – Present</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-header">
+          <h3 class="project-title">QuantomCore PC Solutions</h3>
+          <span class="project-badge badge-se">Full-Stack</span>
+        </div>
+        <p class="project-desc">Full-stack e-commerce platform for browsing and purchasing gaming laptops. React + Vite frontend with product browsing, cart management, and authentication, backed by a Node.js + Express REST API.</p>
+        <div class="project-tech">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Vite</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Express</span>
+          <span class="tech-tag">REST API</span>
+        </div>
+      </div>
+      <div class="project-date">08/2025 – 10/2025</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <p class="section-num">04 — Certifications</p>
+    <h2 class="section-title">Credentials</h2>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card reveal">
+      <div class="cert-issuer">SLIIT University</div>
+      <div class="cert-name">AI/ML Engineer — Stage 1</div>
+      <div class="cert-detail">Foundational machine learning concepts, supervised and unsupervised learning</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-issuer">SLIIT University</div>
+      <div class="cert-name">AI/ML Engineer — Stage 2</div>
+      <div class="cert-detail">Advanced ML techniques, deep learning, model deployment</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-issuer">IEEE Student Branch · University of Moratuwa</div>
+      <div class="cert-name">FINNC25 Finalist</div>
+      <div class="cert-detail">National IoT competition — selected as one of 8 finalist teams</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="section-header reveal">
+      <p class="section-num">05 — Contact</p>
+      <h2 class="section-title">Let's connect</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-intro reveal">
+        I'm actively looking for internship opportunities in Machine Learning, Software Engineering, and DevOps. If you think there's a fit, I'd love to hear from you.
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:pasinduteshan007@gmail.com" class="contact-link">
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">pasinduteshan007@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/pasindu-teshan20000707" target="_blank" class="contact-link">
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">linkedin.com/in/pasindu-teshan20000707</div>
+          </div>
+        </a>
+        <a href="https://github.com/Pasinduteshan7" target="_blank" class="contact-link">
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-val">github.com/Pasinduteshan7</div>
+          </div>
+        </a>
+        <a href="tel:+94717880442" class="contact-link">
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-val">+94 71 788 0442</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 G.H. Pasindu Teshan · University of Ruhuna
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
